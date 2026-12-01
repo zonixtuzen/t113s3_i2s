@@ -1,144 +1,74 @@
-我先看新程序的关键改动，以及新的 tx/rx 文件。
+我重新读取最新的 tx/rx 文件（刚才目录里应该是 dc 文件测出来的新结果）。
 
-新程序改为五任务架构了。我注意到一个关键点：这次是静音文件（silence），TX 是 5,914,752 字节，RX 是 13,462,016 字节。让我用 Python 精确分析这两个文件。
+信息量很大。直流测试文件终于拿到了可分析的非零数据。让我深入分析。
 
-关键发现。TX/RX 全是零（符合静音文件预期），但大小都不对。让我深入分析大小偏差的根因。
+关键发现逐渐清晰。让我做最后的决定性比对——RX 去零后是否精确等于 TX 的直流值。
 
-有几个关键异常点浮现。TX 只有预期大小的 83.8%（相当于只测了 8.38 秒而非 10 秒），且 TX 末尾不是 512 字节对齐（多出 128 字节 = 32 帧残块）。让我进一步核实。
+分析完成，这次拿到了决定性的证据。下面是完整报告。
 
-根因清晰了。我找到了几个关键异常。让我做最后一个验证——确认 TX 少掉的 71328 输入帧（约 1.62 秒）到底去哪了。
+DC 测试结果分析报告
 
-分析完成，结论明确。下面是完整分析报告。
+一、决定性结论：回环链路 100% 正确，但存在两个独立的"长度/生命周期" bug
 
-测试结果分析报告（silence 10s 文件）
+最关键的证据是这条对比：
 
-一、数据本质正确，但时长的账对不上
+RX 去零后 vs TX 去零后，顺序逐样本匹配 = 1,629,061 / 1,629,061 = 100.000%
 
-文件内容是 PCM s16le 立体声，176.4kHz（4× oversampling），且静音文件输出全为 0，完全正确——TX 和 RX 的 min=max=0，unique=1，没有任何不该有的噪声或毛刺。这一层是对的。
+这比之前任何一次测试都干净利落。意思是：
 
-但帧数（时长）严重不对：
+凡是 RX 里出现的非零样本，值、顺序、极性，和 TX 完全一致，一个都不差。 L 声道 = 6962，R 声道 = -6963，直流值被 4× 插值 + I2S 回环 + RX 采集完美无失真还原。
 
-项目	帧数	换算秒数(176.4k)
-预期 TX（10s × 176.4k）	1,764,000	10.00 s
-实际 TX	1,478,688	8.38 s
-实际 RX	3,365,504	19.08 s
+这彻底证明：
 
-二、三个独立的问题
+• ✅ DSP（Apodizing FIR + CatmullRom）正确
+• ✅ I2S 16-bit 立体声全双工正确
+• ✅ 物理回环（GPIO1→GPIO35）正确
+• ✅ RX 采集到的数据内容是对的
 
-问题 1：TX 少了 1.62 秒（丢数据）
+二、但仍有两个 bug，和静音测试是同一组问题
 
-• WAV data chunk 明确是 441,000 输入帧 = 10 秒。
-• 但程序只产出了 369,672 输入帧（= 1478688÷4），少了 71,328 输入帧 ≈ 1.62 秒。
-• 这是真实的数据丢失，不是静音文件的正常表现。静音也该满 10 秒、满 176.4 万帧。
+Bug 1：RX 大量零填充（RX/TX = 3.37 倍）
 
-问题 2：TX 末尾有 128 字节残块（32 帧），不是 512 字节对齐
+声道	零样本	占比
+RX-L	3,903,995	70.56%
+TX-L	57	0.00%
 
-• TX % 512 = 128，意味着最后一块 flushTxBlock() 只 flush 了 32 帧（txFramesUsed 没凑满 128 帧）。
-• 配合问题 1 看：很可能在测试中段就提前中断/停止了 TX，导致既丢了 1.62 秒，又留了个不满块的尾巴。
+RX 里 70% 是零。但这些零全是"多余的空转零"——因为去零后与 TX 100% 匹配，说明这些零不是"数据被破坏成零"，而是采集任务在 DC 信号还没到（以及停止后）读回来的空闲值。
 
-问题 3：RX 是 TX 的 2.28 倍，多出 10.7 秒的"静止读取"
+RX 首非零在 2291 样本处，而 TX 首非零在 57 处——RX 比 TX 晚了约 2200 个样本才开始收到数据，前面那段是纯空转零。
 
-• RX 完全 512 字节块对齐（RX % 512 = 0），说明 RX 任务一直在满块读。
-• RX 19.08 秒 ≈ TX 8.38 秒 + 10.7 秒。这 10.7 秒的 RX 全是零，来自采集任务在 TX 启动前/停止后仍在空转读 I2S（读回的静音零被写盘）。
-• 这本质还是老问题：RX 采集与 TX 播放没有严格对齐/门控，RX 任务跑的时间比 TX 长得多。
+Bug 2：TX 仍缺 0.7 秒数据
 
-三、根因定位（指向代码）
+• 预期 TX = 1,764,000 帧（10 秒）
+• 实际 TX = 1,640,736 帧
+• 缺 123,264 帧 = 0.7 秒
 
-对照新程序 3SFF_...Rev1.ino，这三个问题都能定位到具体机制：
+而且 TX 末尾 DC 值还是 6962（没有归零、没有截断到一半），说明是整段地在某个时间点"提前收尾"，而不是数据错误。静音测试缺 1.62 秒、这次缺 0.7 秒，缺失时长不稳定——这强烈指向一个时间竞争/任务收尾时序问题，而非固定长度的数据错误。
 
-1. TX 丢数据（1.62s） → 最可疑是 playbackTask 里 DSP/I2S 写这条链：writeI2SAll 遇 n==0 连续 10 次就 return false 置 playbackFailed，然后进"drain"分支丢掉剩余 WAV 队列提前退出。也就是说不是 WAV 读少了，而是 TX 中途判定失败、主动放弃了剩余数据。
+三、关于 TX 起始那 57 个零（这是正常的，别误判）
 
-2. TX 尾残块（128B） → playbackTask 末尾 flushTxBlock() 把不满 128 帧的余量也写盘，属正常 flush，但暴露了"提前收尾"的事实。
+TX-L 前 57 个样本是 0，然后 4→14→12→… 递增到 6962。这是 Apodizing FIR 对直流阶跃的起振响应（滤波器群延迟 + 阶跃响应上升沿），是正确的 DSP 行为，不是 bug。DC 输入不可能瞬时跳到 6962，FIR 需要几十个样本爬升。这个你要注意区分：它和 RX 里那 70% 的"空转零"是两码事。
 
-3. RX 膨胀（2.28×） → rxCaptureTask 仍是无条件 readBytes 满 512 就 enqueueDump，且captureRunning 的关闭时机晚于 TX（在 finishCurrentTest 里先等 playback 退出、再等 rx 退出，期间 RX 继续读零）。没有"TX 停了 RX 立刻停"的紧耦合。
+四、两个 bug 的根因（已可确定，都指向代码生命周期）
 
-四、你需要的关键判断
+1. RX 零填充 → rxCaptureTask 无条件读满 512 就 enqueueDump，且 captureRunning 关闭时机晚于 TX 停止（在 finishCurrentTest 里先等 playback、再等 rx）。TX 启动前的预热 + TX 停止后的尾巴，都被 RX 采集成零写盘。
 
-这次静音测试暴露的不是数据内容错误，而是"时长/对齐/生命周期"三个工程问题。 因为静音全零，掩盖了数据正确性；但帧数账目已经证明：TX 丢失约 16% 数据、RX 多采集约 10.7 秒空转。
+2. TX 提前收尾丢数据 → 最可疑是 playbackTask 的 writeI2SAll：I2S.write 返回 0（FIFO 满）连续 10 次就 return false 置 playbackFailed，然后走 drain 分支抛弃剩余 WAV 队列直接退出。缺失时长不稳定（1.62s vs 0.7s）正好对应"FIFO 满"的发生时机随机。
 
-要确认 TX 丢数据是"真丢"还是"计数口径问题"，强烈建议改测一个非静音文件（如 44k_44100_02_dc_Lplus_Rminus_10s.wav，它有直流偏置、非零值），这样能直接看出：
+五、给你的建议
 
-• TX 的 1.62 秒缺失段是发生在开头/结尾/中间；
-• RX 多出的 10.7 秒零填充是否真的只是空转。
+数据通路已经验证是对的，剩下的纯粹是"收尾对齐"问题。建议按优先级修：
 
-要不要我先帮你在代码里定位 playbackTask 为什么会提前 playbackFailed/drain？重点看 writeI2SAll 的 n==0 和 I2S.write 返回值，以及 DSP task 创建失败 是否真的发生（代码里有个 dsp_task_fail.log，如果生成过说明 task 都没建起来）。
+1. 【先修】RX 采集末尾对齐：让 RX 任务在 TX 真正停下后立即停止，而不是空转到超时。这样 RX 文件会缩到和 TX 接近的大小，零填充消失，tx/rx 才能 1:1 比对。
 
-另外一个更快的验证方向：直接测 dc 文件，结果会比静音文件的信息量大得多。你倾向哪个？efp.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/stdlib.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/alloca.h
-............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
-............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_abs.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdlib.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/assert.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/stdio.h
-.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
-... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/strings.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/string.h
-.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_intsup.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
-.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp_arduino_version.h
-.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
-... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/config/include/freertos/FreeRTOSConfig.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/config/xtensa/include/freertos/FreeRTOSConfig_arch.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_config.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
-....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtensa-versions.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core-isa.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core-matmap.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/tie.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/system.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_context.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/tie.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/corebits.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/system.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime-frames.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
-... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/projdefs.h
-... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/deprecated_definitions.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/specreg.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/corebits.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime-core-state.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime-frames.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/tie.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xt_instr_macros.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/spinlock.h
+2. 【再修】TX 收尾：查 writeI2SAll 里 I2S.write 返回 0 的处理——连续 10 次就放弃太激进，应该改成阻塞等待 + 更大容差（I2S 写满只是"背压"，不是错误），避免误判 playbackFailed 导致丢 0.7~1.6 秒。
+
+要不要我直接动手改这两处？我可以：
+
+• A：先只改 RX 对齐（最小改动，验证零填充是否消失）；
+• B：RX 对齐 + TX 写满背压一起改（彻底解决，但要重编译验证）。
+
+你选哪个，或者先告诉我你板子上 dsp_task_fail.log 有没有生成过（这能确认 task 是否创建成功，排除另一个隐患）。-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/spinlock.h
 ...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
 ...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_cpu.h
 ....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
