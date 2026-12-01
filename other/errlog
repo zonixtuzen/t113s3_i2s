@@ -21,7 +21,7 @@ c++
 -DARDUINO_BOARD="ESP32_DEV"
 -DARDUINO_VARIANT="esp32"
 -DARDUINO_PARTITION_default
--DARDUINO_FQBN="esp32:esp32:EraseFlash=all,PartitionScheme=default,ZigbeeMode=default,FlashFreq=80,LoopCore=1,JTAGAdapter=default,CPUFreq=240,PSRAM=disabled,EventsCore=1,FlashMode=dio,FlashSize=4M,DebugLevel=none,UploadSpeed=921600"
+-DARDUINO_FQBN="esp32:esp32:EraseFlash=none,PartitionScheme=default,JTAGAdapter=default,FlashFreq=80,LoopCore=1,CPUFreq=240,PSRAM=disabled,EventsCore=1,DebugLevel=none,FlashMode=dio,FlashSize=4M,UploadSpeed=921600"
 -DESP32=ESP32
 -DCORE_DEBUG_LEVEL=0
 -DARDUINO_RUNNING_CORE=1
@@ -163,6 +163,1844 @@ c++
 ......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
 .......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdlib.h
 ........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/ieeefp.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/stdlib.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/alloca.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_abs.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdlib.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/assert.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/stdio.h
+.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
+... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/strings.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/string.h
+.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_intsup.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp_arduino_version.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/config/include/freertos/FreeRTOSConfig.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/config/xtensa/include/freertos/FreeRTOSConfig_arch.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_config.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtensa-versions.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core-isa.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core-matmap.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/tie.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/system.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_context.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/tie.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/corebits.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/system.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime-frames.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/projdefs.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/deprecated_definitions.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/specreg.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/corebits.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime-core-state.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime-frames.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/tie.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xt_instr_macros.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/spinlock.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_cpu.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/soc_caps.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_api.h
+........ /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_context.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xt_utils.h
+........ /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core-isa.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/extreg.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/specreg.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_bit_defs.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_intr_alloc.h
+........ /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_err.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+......... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_compiler.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_intr_types.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_private/crosscore_int.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_macros.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_memory_utils.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/soc.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/interrupts.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/reg_base.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/esp_newlib.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/heap/include/esp_heap_caps.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/heap/include/multi_heap.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_rom/include/esp_rom_sys.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/reset_reasons.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_system.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_idf_version.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portbenchmark.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/limits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/syslimits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/limits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/limits.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/syslimits.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/system.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_api.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_timer/include/esp_timer.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_etm.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/mpu_wrappers.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/reent.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/esp_additions/include/freertos/idf_additions.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/list.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/message_buffer.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/event_groups.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/timers.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp8266-compat.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/gpio_reg.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/stdlib_noniso.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/binary.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/extra_attr.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/variants/esp32/pins_arduino.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/math.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cmath
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/math.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/math.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/ieeefp.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_abs.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/specfun.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_defines.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/utility.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/iterator_concepts.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ptr_traits.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_cmp.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_funcs.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/concept_check.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ptr_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_defines.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/iterator_concepts.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_construct.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_funcs.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/concept_check.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/debug.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/predefined_ops.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bit
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/limits
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/gamma.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/special_function_util.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/bessel_function.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/special_function_util.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/beta_function.tcc
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/ell_integral.tcc
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/exp_integral.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/special_function_util.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/hypergeometric.tcc
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/legendre_function.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/special_function_util.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/modified_bessel_func.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/special_function_util.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/poly_hermite.tcc
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/poly_laguerre.tcc
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/riemann_zeta.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/special_function_util.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_system.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_sleep.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/touch_sensor_legacy_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/gpio_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/gpio_num.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/event_groups.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-log.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_rom/esp32/include/esp32/rom/ets_sys.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_level.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_color.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_buffer.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_timestamp.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_write.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_format.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_args.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_log_attr.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/log/include/esp_private/log_attr.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-matrix.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/gpio_sig_map.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-uart.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/uart_pins.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/io_mux_reg.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/uart_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/clk_tree_defs.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-gpio.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_gpio/include/driver/gpio.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_rom/include/esp_rom_gpio.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/gpio_pins.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_gpio/include/driver/gpio_etm.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-touch.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-touch-ng.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_touch_sens/include/driver/touch_sens.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_touch_sens/include/driver/touch_sens_types.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/touch_sens_types.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_touch_sens/hw_ver1/include/driver/touch_version_types.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-dac.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-adc.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-spi.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-i2c.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-ledc.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/ledc_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-rmt.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-sigmadelta.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-timer.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_gptimer/include/driver/gptimer_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/timer_types.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-bt.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-psram.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-rgb-led.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-cpu.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-hosted.h
+.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/algorithm
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/algorithmfwd.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_heap.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/debug.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/predefined_ops.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_funcs.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/predefined_ops.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/uniform_int_dist.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/concept_check.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_tempbuf.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_defines.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_construct.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstdlib
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_algo.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_algobase.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_funcs.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_base.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/max_size_type.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/numbers
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/invoke.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_util.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_base.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/utility.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/invoke.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/uniform_int_dist.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_algorithm_defs.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/execution_defs.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cmath
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/math.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_abs.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/WCharacter.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/ctype.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/WString.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/pgmspace.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Stream.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Print.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/WString.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Printable.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Printable.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Print.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/IPAddress.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Printable.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/WString.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip_addr.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/opt.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/include/lwipopts.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/unistd.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/unistd.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_stdint.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/endian.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_endian.h
+......... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/select.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/select.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_sigset.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_timeval.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/timespec.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_timespec.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_pthreadtypes.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/sched.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_timespec.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/types.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/unistd.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/fcntl.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_default_fcntl.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/stat.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+......... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/time.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/time.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/time.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/timespec.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/signal.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/signal.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_sigset.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_timespec.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_timespec.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/time.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/time.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_timeval.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/timespec.h
+.......... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/select.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_time.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/ioctl.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/select.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/poll.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_task.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_random.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/include/sntp/sntp_get_set_time.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/include/sockets_ext.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/freertos/include/arch/sys_arch.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/debug.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/arch.h
+....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/esp32xx/include/arch/cc.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/errno.h
+......... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/errno.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/errno.h
+........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/freertos/include/arch/sys_arch.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/limits.h
+...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/opt.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/def.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/arch.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/opt.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip4_addr.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/opt.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/def.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip6_addr.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/opt.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/def.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip6_zone.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_netif/include/esp_netif_ip_addr.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Client.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Print.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Server.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Print.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Udp.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/HardwareSerial.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/functional
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_function.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/backward/binders.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tuple
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/uses_allocator.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/utility.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/invoke.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_util.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/hash_bytes.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/invoke.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/refwrap.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/invoke.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_function.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_function.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/typeinfo
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/hash_bytes.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/invoke.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/refwrap.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/unordered_map
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/unordered_map.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable_policy.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tuple
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/aligned_buffer.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/alloc_traits.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/alloc_traits.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_construct.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/memoryfwd.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ptr_traits.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocator.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++allocator.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/new_allocator.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/memoryfwd.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/enable_special_members.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_function.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/node_handle.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/alloc_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ptr_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocator.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_function.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/range_access.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/erase_if.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/memory_resource.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstddef
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/uses_allocator.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/uses_allocator_args.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tuple
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_construct.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/vector
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocator.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_construct.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_uninitialized.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/alloc_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_vector.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_funcs.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/concept_check.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_bvector.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/refwrap.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/range_access.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/vector.tcc
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/memory_resource.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/array
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/range_access.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/utility.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_cmp.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/HWCDC.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/USBCDC.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Esp.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_partition/include/esp_partition.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/hal/cpu_hal.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/hal/cpu_ll.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/freertos_stats.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Print.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/io_pin_remap.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPI/src/SPI.h
+.. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-spi.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD/src/SD.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/FS/src/FS.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/memory
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/memoryfwd.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocator.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_tempbuf.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_construct.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_uninitialized.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_raw_storage_iter.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/align.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bit
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/uses_allocator.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/alloc_traits.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/debug.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/unique_ptr.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tuple
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_function.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ostream
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ios
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stringfwd.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/memoryfwd.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/postypes.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cwchar
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/wchar.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
+........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/exception
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_ptr.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_defines.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cxxabi_init_exception.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/typeinfo
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/nested_exception.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_ptr.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/char_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/postypes.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cwchar
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_construct.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/localefwd.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++locale.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/clocale
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/locale.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cctype
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ios_base.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/atomicity.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/gthr.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/gthr-default.h
+........... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/pthread.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/pthread.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sched.h
+.............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/types.h
+.............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/sched.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/atomic_word.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/localefwd.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_classes.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/localefwd.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/string
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stringfwd.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/char_traits.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocator.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/localefwd.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ostream_insert.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cxxabi_forced.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_defines.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_funcs.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_function.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/refwrap.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/range_access.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_string.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/alloc_traits.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/debug.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/initializer_list
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/string_view
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/char_traits.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/range_access.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_base.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ostream_insert.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/string_view.tcc
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/string_conversions.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstdlib
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cwchar
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstdio
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cerrno
+............. /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/charconv.h
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+............ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_string.tcc
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cxxabi_forced.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/memory_resource.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/atomicity.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_classes.tcc
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/system_error
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/error_constants.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cerrno
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdexcept
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/exception
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/string
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/streambuf
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/localefwd.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ios_base.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/streambuf.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/localefwd.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_classes.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cwctype
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/wctype.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
+........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_locale.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cctype
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/ctype_base.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ios_base.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/streambuf
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/streambuf_iterator.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/streambuf
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
+.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/debug.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/ctype_inline.h
+......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.tcc
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/streambuf_iterator.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ostream_insert.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ostream.tcc
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cxxabi_forced.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/iosfwd
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_base.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/typeinfo
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocated_ptr.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ptr_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/alloc_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocator.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_defines.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/refwrap.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_function.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/unique_ptr.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/aligned_buffer.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/atomicity.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/concurrence.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/exception
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/gthr.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bit
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/align.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_uninitialized.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_atomic.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/atomic_base.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/new
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/atomic_lockfree_defines.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/atomic_wait.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstdint
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functional_hash.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/gthr.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_mutex.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
+........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/gthr.h
+...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/backward/auto_ptr.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/debug.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_uninitialized.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_algobase.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/uses_allocator_args.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_memory_defs.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/execution_defs.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPI/src/SPI.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD/src/sd_defines.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_I2S/src/ESP_I2S.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_i2s/include/driver/i2s_std.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/i2s_types.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_i2s/include/driver/i2s_common.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_i2s/include/driver/i2s_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_types.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_i2s/include/driver/i2s_pdm.h
+. /TFT_eSPI/TFT_eSPI.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Print.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPI/src/SPI.h
+.. /TFT_eSPI/User_Setup_Select.h
+... /TFT_eSPI/User_Setup.h
+... /TFT_eSPI/TFT_Drivers/ILI9341_Defines.h
+.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/pgmspace.h
+.. /TFT_eSPI/Processors/TFT_eSPI_ESP32.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/spi_reg.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_spi/include/driver/spi_master.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/esp32/include/hal/spi_types.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/include/hal/spi_types.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_driver_spi/include/driver/spi_common.h
+..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_ipc.h
+... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/esp32/include/hal/gpio_ll.h
+.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/include/soc/gpio_periph.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/io_mux_reg.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/gpio_struct.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/gpio_reg.h
+..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/gpio_sig_map.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/gpio_struct.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/rtc_cntl_reg.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/rtc_io_reg.h
+.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/hal/platform_port/include/hal/misc.h
+..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/libraries/FS/src/FS.h
+... /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPIFFS/src/SPIFFS.h
+.... /files/sdkEsp32/hardware/esp32/3.3.5/libraries/FS/src/FS.h
+.. /TFT_eSPI/Fonts/glcdfont.c
+.. /TFT_eSPI/Fonts/Font16.h
+... /TFT_eSPI/Fonts/Font16.c
+.. /TFT_eSPI/Fonts/Font32rle.h
+... /TFT_eSPI/Fonts/Font32rle.c
+.. /TFT_eSPI/Fonts/Font64rle.h
+... /TFT_eSPI/Fonts/Font64rle.c
+.. /TFT_eSPI/Fonts/Font7srle.h
+... /TFT_eSPI/Fonts/Font7srle.c
+.. /TFT_eSPI/Fonts/Font72rle.h
+... /TFT_eSPI/Fonts/Font72rle.c
+.. /TFT_eSPI/Fonts/GFXFF/gfxfont.h
+... /TFT_eSPI/Fonts/GFXFF/TomThumb.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMono9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMono12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMono18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMono24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoOblique9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoOblique12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoOblique18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoOblique24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBold9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBold12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBold18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBold24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSans9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSans12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSans18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSans24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansOblique9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansOblique12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansOblique18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansOblique24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBold9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBold12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBold18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBold24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerif9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerif12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerif18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerif24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifItalic9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifItalic12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifItalic18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifItalic24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBold9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBold12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBold18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBold24pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic9pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic12pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic18pt7b.h
+... /TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic24pt7b.h
+.. /TFT_eSPI/User_Setups/User_Custom_Fonts.h
+... /TFT_eSPI/Fonts/Custom/Orbitron_Light_24.h
+... /TFT_eSPI/Fonts/Custom/Orbitron_Light_32.h
+... /TFT_eSPI/Fonts/Custom/Roboto_Thin_24.h
+... /TFT_eSPI/Fonts/Custom/Satisfy_24.h
+... /TFT_eSPI/Fonts/Custom/Yellowtail_32.h
+.. /TFT_eSPI/Extensions/Smooth_font.h
+.. /TFT_eSPI/Extensions/Button.h
+.. /TFT_eSPI/Extensions/Sprite.h
+. /files/sketch/SFFAudioDSP.h
+.. /files/sketch/ApodizingPreFIR.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cmath
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/math.h
+.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_abs.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/algorithm
+.. /files/sketch/CatmullRom4x.h
+... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/algorithm
+. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPI/src/SPI.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD/src/SD.h
+. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_freertos_hooks.h
+.. /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
+.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h
+. /TFT_eSPI/TFT_eSPI.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPI/src/SPI.h
+. /files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD/src/SD.h
+. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_freertos_hooks.h
+. /TFT_eSPI/TFT_eSPI.h
+Multiple include guards may be useful for:
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/alloca.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/limits.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/locale.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_endian.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/types.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/pthread.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/reent.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sched.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdint.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdio.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/strings.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_pthreadtypes.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/errno.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/reent.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/signal.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/string.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/syslimits.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/time.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/time.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Client.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Esp.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/HardwareSerial.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Print.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Server.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Udp.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/WCharacter.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/binary.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-bt.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-cpu.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-gpio.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-hosted.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-i2c.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-ledc.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-log.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-matrix.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-psram.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-rmt.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-spi.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-touch-ng.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-touch.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal-uart.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp8266-compat.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/extra_attr.h
+/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/stdlib_noniso.h
+/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD/src/sd_defines.h
+/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPIFFS/src/SPIFFS.h
+/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/syslimits.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/array
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/backward/auto_ptr.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/backward/binders.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/algorithmfwd.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/allocated_ptr.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/atomic_base.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/atomic_lockfree_defines.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/atomic_wait.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_string.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/basic_string.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/charconv.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cxxabi_init_exception.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/enable_special_members.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/erase_if.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable_policy.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_classes.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/max_size_type.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/nested_exception.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/new_allocator.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/node_handle.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ostream.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_algo.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_uninitialized.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_atomic.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_base.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/specfun.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_function.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_mutex.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_bvector.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_heap.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_raw_storage_iter.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_vector.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/streambuf.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/string_view.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/unordered_map.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/vector.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/clocale
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstddef
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstdint
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstdio
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cwctype
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/concurrence.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/string_conversions.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/functional
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ios
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/limits
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/memory
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/numbers
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ostream
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_algorithm_defs.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_memory_defs.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/pstl_config.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdexcept
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/string_view
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/system_error
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/bessel_function.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/beta_function.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/ell_integral.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/exp_integral.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/gamma.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/hypergeometric.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/legendre_function.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/modified_bessel_func.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/poly_hermite.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/poly_laguerre.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/tr1/riemann_zeta.tcc
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/unordered_map
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/vector
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/atomic_word.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++allocator.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++locale.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/cpu_defines.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/ctype_base.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/ctype_inline.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/error_constants.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/gthr-default.h
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/os_defines.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_types.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_random.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_netif/include/esp_netif_ip_addr.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_partition/include/esp_partition.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_private/crosscore_int.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_task.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/deprecated_definitions.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/list.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/message_buffer.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/mpu_wrappers.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/projdefs.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/timers.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portbenchmark.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/debug.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/def.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip4_addr.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip6_addr.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip6_zone.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/lwip/src/include/lwip/ip_addr.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/esp32xx/include/arch/cc.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/include/lwipopts.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/lwip/port/include/sntp/sntp_get_set_time.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/poll.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/reg_base.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/rtc_cntl_reg.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/rtc_io_reg.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/spi_reg.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core-matmap.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtensa-versions.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime-core-state.h
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_config.h
+/TFT_eSPI/Extensions/Button.h
+/TFT_eSPI/Extensions/Smooth_font.h
+/TFT_eSPI/Extensions/Sprite.h
+/TFT_eSPI/Fonts/Custom/Orbitron_Light_24.h
+/TFT_eSPI/Fonts/Custom/Orbitron_Light_32.h
+/TFT_eSPI/Fonts/Custom/Roboto_Thin_24.h
+/TFT_eSPI/Fonts/Custom/Satisfy_24.h
+/TFT_eSPI/Fonts/Custom/Yellowtail_32.h
+/TFT_eSPI/Fonts/Font16.c
+/TFT_eSPI/Fonts/Font16.h
+/TFT_eSPI/Fonts/Font32rle.c
+/TFT_eSPI/Fonts/Font32rle.h
+/TFT_eSPI/Fonts/Font64rle.c
+/TFT_eSPI/Fonts/Font64rle.h
+/TFT_eSPI/Fonts/Font72rle.c
+/TFT_eSPI/Fonts/Font72rle.h
+/TFT_eSPI/Fonts/Font7srle.c
+/TFT_eSPI/Fonts/Font7srle.h
+/TFT_eSPI/Fonts/GFXFF/FreeMono12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMono18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMono24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMono9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBold12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBold18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBold24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBold9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSans12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSans18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSans24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSans9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBold12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBold18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBold24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBold9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansOblique12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansOblique18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansOblique24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSansOblique9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerif12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerif18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerif24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerif9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBold12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBold18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBold24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBold9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic12pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic18pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic24pt7b.h
+/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic9pt7b.h
+/TFT_eSPI/Fonts/GFXFF/TomThumb.h
+/TFT_eSPI/Fonts/GFXFF/gfxfont.h
+/TFT_eSPI/Fonts/glcdfont.c
+/TFT_eSPI/Processors/TFT_eSPI_ESP32.h
+/TFT_eSPI/TFT_Drivers/ILI9341_Defines.h
+/TFT_eSPI/User_Setup.h
+/TFT_eSPI/User_Setup_Select.h
+/TFT_eSPI/User_Setups/User_Custom_Fonts.h
+
+正在编译 3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.cpp
+命令行:
+/files/sdkEsp32/tools/esp-x32/2507/bin/xtensa-esp32-elf-g++
+-isysroot
+/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf
+-c
+@/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/flags/cpp_flags
+-w
+-Os
+-Werror=return-type
+-DF_CPU=240000000L
+-DARDUINO=10607
+-DIDE="ArduinoDroid"
+-DARDUINO_ESP32_DEV
+-DARDUINO_ARCH_ESP32
+-DARDUINO_BOARD="ESP32_DEV"
+-DARDUINO_VARIANT="esp32"
+-DARDUINO_PARTITION_default
+-DARDUINO_FQBN="esp32:esp32:EraseFlash=none,PartitionScheme=default,JTAGAdapter=default,FlashFreq=80,LoopCore=1,CPUFreq=240,PSRAM=disabled,EventsCore=1,DebugLevel=none,FlashMode=dio,FlashSize=4M,UploadSpeed=921600"
+-DESP32=ESP32
+-DCORE_DEBUG_LEVEL=0
+-DARDUINO_RUNNING_CORE=1
+-DARDUINO_EVENT_RUNNING_CORE=1
+@/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/flags/defines
+-iprefix
+/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/
+-fno-diagnostics-color
+-fdiagnostics-format=text
+-I/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32
+-I/files/sdkEsp32/hardware/esp32/3.3.5/variants/esp32
+@/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/flags/includes
+-I/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/esp32
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/lib/esp32
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/lib
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/usr/lib
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include-fixed
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include
+-I/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/dio_qspi/include
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Insights/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD/src
+-I/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/dio_qspi/include
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPI/src
+-I/files/libraries/LiquidCrystal/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Wire/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_SR/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/BLE/src
+-I/ArduinoJson/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Hash/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESPmDNS/src
+-I/files/libraries/Servo/src
+-I/TFT_Touch
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Update/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/PPP/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/RainMaker/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/WiFi/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/TFLiteMicro/src
+-I/Async_TCP/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_NOW/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/HTTPUpdateServer/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Preferences/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/BluetoothSerial/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/HTTPUpdate/src
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Ethernet/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ArduinoOTA/src
+-I/files/libraries/Firmata
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/EEPROM/src
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Matter/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Ticker/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32
+-I/files/sdkEsp32/hardware/esp32/3.3.5/variants/esp32
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/lib
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/FS/src
+-I/ESP_Async_WebServer/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/AsyncUDP/src
+-I/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/lib/esp32
+-I/files/libraries/TFT/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/HTTPClient/src
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include-fixed
+-I/ESPWebDAV
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SimpleBLE/src
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/NetworkClientSecure/src
+-I/files/libraries/Mouse/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPIFFS/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP32/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/USB/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/DNSServer/src
+-I/TFT_eSPI
+@/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/flags/includes
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/WebServer/src
+-I/files/libraries/Keyboard/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_I2S/src
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/usr/lib
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/OpenThread/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/LittleFS/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD_MMC/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/NetBIOS/src
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0
+-I/lvgl/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/FFat/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/WiFiProv/src
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32
+-I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_HostedOTA/src
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/esp32
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Zigbee/src
+-I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Network/src
+-I/files/libraries/Stepper/src
+-I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc
+/files/build/3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.cpp
+-o
+/files/build/3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.cpp.o
+输出:
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:215:6: error: ambiguating new declaration of 'void pushOutputFrame(float, float)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:188:6: note: old declaration 'bool pushOutputFrame(float, float)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:237:6: error: ambiguating new declaration of 'void pushOutputFrame(float, float)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:188:6: note: old declaration 'bool pushOutputFrame(float, float)'
+1SFF_FMDAC_ESP32_AutoTest.ino:57:25: error: redefinition of 'constexpr const size_t BYTES_PER_FRAME'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:48:25: note: 'constexpr const size_t BYTES_PER_FRAME' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:59:30: error: redefinition of 'constexpr const UBaseType_t DUMP_QUEUE_DEPTH'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:58:30: note: 'constexpr const UBaseType_t DUMP_QUEUE_DEPTH' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:60:27: error: redefinition of 'constexpr const uint32_t I2S_RATE_MULTIPLIER'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:42:27: note: 'constexpr const uint32_t I2S_RATE_MULTIPLIER' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:65:6: error: multiple definition of 'enum TestStage'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:66:6: note: previous definition here
+1SFF_FMDAC_ESP32_AutoTest.ino:78:6: error: multiple definition of 'enum DumpKind'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:76:6: note: previous definition here
+1SFF_FMDAC_ESP32_AutoTest.ino:83:8: error: redefinition of 'struct DumpPacket'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:81:8: note: previous definition of 'struct DumpPacket'
+1SFF_FMDAC_ESP32_AutoTest.ino:92:10: error: redefinition of 'TFT_eSPI tft'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:94:10: note: 'TFT_eSPI tft' previously declared here
+1SFF_FMDAC_ESP32_AutoTest.ino:94:10: error: redefinition of 'I2SClass I2S'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:95:10: note: 'I2SClass I2S' previously declared here
+1SFF_FMDAC_ESP32_AutoTest.ino:96:6: error: redefinition of 'fs::File wavFile'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:97:6: note: 'fs::File wavFile' previously declared here
+1SFF_FMDAC_ESP32_AutoTest.ino:97:6: error: redefinition of 'fs::File txDumpFile'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:98:6: note: 'fs::File txDumpFile' previously declared here
+1SFF_FMDAC_ESP32_AutoTest.ino:98:6: error: redefinition of 'fs::File rxDumpFile'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:99:6: note: 'fs::File rxDumpFile' previously declared here
+1SFF_FMDAC_ESP32_AutoTest.ino:100:14: error: redefinition of 'SFFAudioDSP* audioDSP'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:101:14: note: 'SFFAudioDSP* audioDSP' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:102:15: error: redefinition of 'QueueDefinition* dumpQueue'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:104:15: note: 'QueueDefinition* dumpQueue' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:103:19: error: redefinition of 'QueueDefinition* sdMutex'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:105:19: note: 'QueueDefinition* sdMutex' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:105:14: error: redefinition of 'tskTaskControlBlock* rxTaskHandle'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:109:14: note: 'tskTaskControlBlock* rxTaskHandle' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:106:14: error: redefinition of 'tskTaskControlBlock* sdTaskHandle'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:110:14: note: 'tskTaskControlBlock* sdTaskHandle' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:111:15: error: redefinition of 'volatile bool captureRunning'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:113:15: note: 'volatile bool captureRunning' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:112:15: error: redefinition of 'volatile bool writerRunning'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:114:15: note: 'volatile bool writerRunning' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:113:15: error: redefinition of 'volatile bool playbackRunning'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:112:15: note: 'volatile bool playbackRunning' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:115:20: error: redefinition of 'volatile TestStage currentStage'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:120:20: note: 'volatile TestStage currentStage' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:122:6: error: redefinition of 'char testFiles [64][64]'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:124:6: note: 'char testFiles [64][64]' previously declared here
+1SFF_FMDAC_ESP32_AutoTest.ino:123:6: error: redefinition of 'int testFileCount'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:125:5: note: 'int testFileCount' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:124:6: error: redefinition of 'int testFileIndex'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:126:5: note: 'int testFileIndex' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:129:19: error: redefinition of 'volatile uint32_t rxBlocks'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:138:19: note: 'volatile uint32_t rxBlocks' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:130:19: error: redefinition of 'volatile uint32_t rxShortBlocks'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:139:19: note: 'volatile uint32_t rxShortBlocks' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:131:19: error: redefinition of 'volatile uint32_t rxQueueDrops'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:141:19: note: 'volatile uint32_t rxQueueDrops' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:132:19: error: redefinition of 'volatile uint32_t txQueueDrops'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:142:19: note: 'volatile uint32_t txQueueDrops' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:133:19: error: redefinition of 'volatile uint32_t sdWriteErrors'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:144:19: note: 'volatile uint32_t sdWriteErrors' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:134:19: error: redefinition of 'volatile uint32_t txBytesQueued'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:145:19: note: 'volatile uint32_t txBytesQueued' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:135:19: error: redefinition of 'volatile uint32_t rxBytesQueued'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:146:19: note: 'volatile uint32_t rxBytesQueued' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:136:19: error: redefinition of 'volatile uint32_t txBytesSaved'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:147:19: note: 'volatile uint32_t txBytesSaved' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:137:19: error: redefinition of 'volatile uint32_t rxBytesSaved'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:148:19: note: 'volatile uint32_t rxBytesSaved' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:138:19: error: redefinition of 'volatile uint32_t totalFramesPushed'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:149:19: note: 'volatile uint32_t totalFramesPushed' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:143:10: error: redefinition of 'uint32_t inputRate'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:129:10: note: 'uint32_t inputRate' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:144:10: error: redefinition of 'uint32_t outputRate'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:130:10: note: 'uint32_t outputRate' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:145:10: error: redefinition of 'uint16_t inputBits'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:131:10: note: 'uint16_t inputBits' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:146:10: error: redefinition of 'uint16_t inputChannels'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:132:10: note: 'uint16_t inputChannels' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:147:10: error: redefinition of 'uint32_t dataChunkSize'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:134:10: note: 'uint32_t dataChunkSize' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:148:10: error: conflicting declaration 'uint32_t wavDataBytesRead'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:135:19: note: previous declaration as 'volatile uint32_t wavDataBytesRead'
+1SFF_FMDAC_ESP32_AutoTest.ino:153:9: error: redefinition of 'int16_t txBlock [256]'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:158:16: note: 'int16_t txBlock [256]' previously declared here
+1SFF_FMDAC_ESP32_AutoTest.ino:154:8: error: redefinition of 'size_t txFramesUsed'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:159:15: note: 'size_t txFramesUsed' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:164:6: error: redefinition of 'void tftInit()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:168:6: note: 'void tftInit()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:173:6: error: redefinition of 'void tftDrawHeader()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:176:6: note: 'void tftDrawHeader()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:183:6: error: redefinition of 'void tftDrawStatus()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:185:6: note: 'void tftDrawStatus()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:286:17: error: redefinition of 'uint16_t readLE16(const uint8_t*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:260:17: note: 'uint16_t readLE16(const uint8_t*)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:290:17: error: redefinition of 'uint32_t readLE32(const uint8_t*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:264:17: note: 'uint32_t readLE32(const uint8_t*)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:295:16: error: redefinition of 'int32_t decodeS24LE(const uint8_t*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:271:16: note: 'int32_t decodeS24LE(const uint8_t*)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:302:16: error: redefinition of 'int16_t floatToS16(float)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:279:16: note: 'int16_t floatToS16(float)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:313:6: error: redefinition of 'bool parseWavHeader(fs::File&)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:285:6: note: 'bool parseWavHeader(fs::File&)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:359:6: error: redefinition of 'bool initSD()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:339:6: note: 'bool initSD()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:370:6: error: redefinition of 'void scanWavFiles()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:360:6: note: 'void scanWavFiles()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:409:6: error: redefinition of 'void resumeSerial()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:344:6: note: 'void resumeSerial()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:419:6: error: redefinition of 'bool initI2S(uint32_t)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:349:6: note: 'bool initI2S(uint32_t)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:463:6: error: redefinition of 'void sdWriterTask(void*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:468:6: note: 'void sdWriterTask(void*)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:494:6: error: redefinition of 'void rxCaptureTask(void*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:720:6: note: 'void rxCaptureTask(void*)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:516:6: error: redefinition of 'bool flushTxBlock()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:606:6: note: 'bool flushTxBlock()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:539:6: error: ambiguating new declaration of 'void pushOutputFrame(float, float)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:620:6: note: old declaration 'bool pushOutputFrame(float, float)'
+1SFF_FMDAC_ESP32_AutoTest.ino:580:6: error: redefinition of 'bool startFileTest(const char*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:879:6: note: 'bool startFileTest(const char*)' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:768:6: error: redefinition of 'void setup()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:1058:6: note: 'void setup()' previously defined here
+1SFF_FMDAC_ESP32_AutoTest.ino:817:6: error: redefinition of 'void loop()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:1104:6: note: 'void loop()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:56:27: error: redefinition of 'constexpr const uint32_t FRAMES_PER_BLOCK'
+1SFF_FMDAC_ESP32_AutoTest.ino:56:27: note: 'constexpr const uint32_t FRAMES_PER_BLOCK' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:57:25: error: redefinition of 'constexpr const size_t BYTES_PER_FRAME'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:48:25: note: 'constexpr const size_t BYTES_PER_FRAME' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:58:25: error: redefinition of 'constexpr const size_t I2S_BLOCK_BYTES'
+1SFF_FMDAC_ESP32_AutoTest.ino:58:25: note: 'constexpr const size_t I2S_BLOCK_BYTES' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:59:30: error: redefinition of 'constexpr const UBaseType_t DUMP_QUEUE_DEPTH'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:58:30: note: 'constexpr const UBaseType_t DUMP_QUEUE_DEPTH' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:60:27: error: redefinition of 'constexpr const uint32_t I2S_RATE_MULTIPLIER'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:42:27: note: 'constexpr const uint32_t I2S_RATE_MULTIPLIER' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:65:6: error: multiple definition of 'enum TestStage'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:66:6: note: previous definition here
+2SFF_FMDAC_ESP32_AutoTest.ino:78:6: error: multiple definition of 'enum DumpKind'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:76:6: note: previous definition here
+2SFF_FMDAC_ESP32_AutoTest.ino:83:8: error: redefinition of 'struct DumpPacket'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:81:8: note: previous definition of 'struct DumpPacket'
+2SFF_FMDAC_ESP32_AutoTest.ino:92:10: error: redefinition of 'TFT_eSPI tft'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:94:10: note: 'TFT_eSPI tft' previously declared here
+2SFF_FMDAC_ESP32_AutoTest.ino:94:10: error: redefinition of 'I2SClass I2S'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:95:10: note: 'I2SClass I2S' previously declared here
+2SFF_FMDAC_ESP32_AutoTest.ino:96:6: error: redefinition of 'fs::File wavFile'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:97:6: note: 'fs::File wavFile' previously declared here
+2SFF_FMDAC_ESP32_AutoTest.ino:97:6: error: redefinition of 'fs::File txDumpFile'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:98:6: note: 'fs::File txDumpFile' previously declared here
+2SFF_FMDAC_ESP32_AutoTest.ino:98:6: error: redefinition of 'fs::File rxDumpFile'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:99:6: note: 'fs::File rxDumpFile' previously declared here
+2SFF_FMDAC_ESP32_AutoTest.ino:100:14: error: redefinition of 'SFFAudioDSP* audioDSP'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:101:14: note: 'SFFAudioDSP* audioDSP' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:102:15: error: redefinition of 'QueueDefinition* dumpQueue'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:104:15: note: 'QueueDefinition* dumpQueue' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:103:19: error: redefinition of 'QueueDefinition* sdMutex'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:105:19: note: 'QueueDefinition* sdMutex' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:105:14: error: redefinition of 'tskTaskControlBlock* rxTaskHandle'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:109:14: note: 'tskTaskControlBlock* rxTaskHandle' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:106:14: error: redefinition of 'tskTaskControlBlock* sdTaskHandle'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:110:14: note: 'tskTaskControlBlock* sdTaskHandle' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:111:15: error: redefinition of 'volatile bool captureRunning'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:113:15: note: 'volatile bool captureRunning' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:112:15: error: redefinition of 'volatile bool writerRunning'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:114:15: note: 'volatile bool writerRunning' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:113:15: error: redefinition of 'volatile bool playbackRunning'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:112:15: note: 'volatile bool playbackRunning' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:115:20: error: redefinition of 'volatile TestStage currentStage'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:120:20: note: 'volatile TestStage currentStage' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:122:6: error: redefinition of 'char testFiles [64][64]'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:124:6: note: 'char testFiles [64][64]' previously declared here
+2SFF_FMDAC_ESP32_AutoTest.ino:123:6: error: redefinition of 'int testFileCount'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:125:5: note: 'int testFileCount' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:124:6: error: redefinition of 'int testFileIndex'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:126:5: note: 'int testFileIndex' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:129:19: error: redefinition of 'volatile uint32_t rxBlocks'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:138:19: note: 'volatile uint32_t rxBlocks' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:130:19: error: redefinition of 'volatile uint32_t rxShortBlocks'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:139:19: note: 'volatile uint32_t rxShortBlocks' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:131:19: error: redefinition of 'volatile uint32_t rxQueueDrops'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:141:19: note: 'volatile uint32_t rxQueueDrops' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:132:19: error: redefinition of 'volatile uint32_t txQueueDrops'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:142:19: note: 'volatile uint32_t txQueueDrops' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:133:19: error: redefinition of 'volatile uint32_t sdWriteErrors'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:144:19: note: 'volatile uint32_t sdWriteErrors' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:134:19: error: redefinition of 'volatile uint32_t txBytesQueued'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:145:19: note: 'volatile uint32_t txBytesQueued' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:135:19: error: redefinition of 'volatile uint32_t rxBytesQueued'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:146:19: note: 'volatile uint32_t rxBytesQueued' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:136:19: error: redefinition of 'volatile uint32_t txBytesSaved'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:147:19: note: 'volatile uint32_t txBytesSaved' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:137:19: error: redefinition of 'volatile uint32_t rxBytesSaved'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:148:19: note: 'volatile uint32_t rxBytesSaved' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:138:19: error: redefinition of 'volatile uint32_t totalFramesPushed'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:149:19: note: 'volatile uint32_t totalFramesPushed' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:143:10: error: redefinition of 'uint32_t inputRate'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:129:10: note: 'uint32_t inputRate' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:144:10: error: redefinition of 'uint32_t outputRate'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:130:10: note: 'uint32_t outputRate' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:145:10: error: redefinition of 'uint16_t inputBits'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:131:10: note: 'uint16_t inputBits' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:146:10: error: redefinition of 'uint16_t inputChannels'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:132:10: note: 'uint16_t inputChannels' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:147:10: error: redefinition of 'uint32_t dataChunkSize'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:134:10: note: 'uint32_t dataChunkSize' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:148:10: error: conflicting declaration 'uint32_t wavDataBytesRead'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:135:19: note: previous declaration as 'volatile uint32_t wavDataBytesRead'
+2SFF_FMDAC_ESP32_AutoTest.ino:153:9: error: redefinition of 'int16_t txBlock [256]'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:158:16: note: 'int16_t txBlock [256]' previously declared here
+2SFF_FMDAC_ESP32_AutoTest.ino:154:8: error: redefinition of 'size_t txFramesUsed'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:159:15: note: 'size_t txFramesUsed' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:164:6: error: redefinition of 'void tftInit()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:168:6: note: 'void tftInit()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:173:6: error: redefinition of 'void tftDrawHeader()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:176:6: note: 'void tftDrawHeader()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:183:6: error: redefinition of 'void tftDrawStatus()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:185:6: note: 'void tftDrawStatus()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:286:17: error: redefinition of 'uint16_t readLE16(const uint8_t*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:260:17: note: 'uint16_t readLE16(const uint8_t*)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:290:17: error: redefinition of 'uint32_t readLE32(const uint8_t*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:264:17: note: 'uint32_t readLE32(const uint8_t*)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:295:16: error: redefinition of 'int32_t decodeS24LE(const uint8_t*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:271:16: note: 'int32_t decodeS24LE(const uint8_t*)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:302:16: error: redefinition of 'int16_t floatToS16(float)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:279:16: note: 'int16_t floatToS16(float)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:313:6: error: redefinition of 'bool parseWavHeader(fs::File&)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:285:6: note: 'bool parseWavHeader(fs::File&)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:359:6: error: redefinition of 'bool initSD()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:339:6: note: 'bool initSD()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:370:6: error: redefinition of 'void scanWavFiles()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:360:6: note: 'void scanWavFiles()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:409:6: error: redefinition of 'void resumeSerial()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:344:6: note: 'void resumeSerial()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:419:6: error: redefinition of 'bool initI2S(uint32_t)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:349:6: note: 'bool initI2S(uint32_t)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:438:6: error: redefinition of 'bool enqueueDump(DumpKind, const uint8_t*, size_t, TickType_t)'
+1SFF_FMDAC_ESP32_AutoTest.ino:438:6: note: 'bool enqueueDump(DumpKind, const uint8_t*, size_t, TickType_t)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:463:6: error: redefinition of 'void sdWriterTask(void*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:468:6: note: 'void sdWriterTask(void*)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:494:6: error: redefinition of 'void rxCaptureTask(void*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:720:6: note: 'void rxCaptureTask(void*)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:516:6: error: redefinition of 'bool flushTxBlock()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:606:6: note: 'bool flushTxBlock()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:539:6: error: ambiguating new declaration of 'void pushOutputFrame(float, float)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:620:6: note: old declaration 'bool pushOutputFrame(float, float)'
+2SFF_FMDAC_ESP32_AutoTest.ino:551:6: error: redefinition of 'void closePlayback()'
+1SFF_FMDAC_ESP32_AutoTest.ino:551:6: note: 'void closePlayback()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:580:6: error: redefinition of 'bool startFileTest(const char*)'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:879:6: note: 'bool startFileTest(const char*)' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:749:6: error: redefinition of 'void cleanupAfterTest()'
+1SFF_FMDAC_ESP32_AutoTest.ino:749:6: note: 'void cleanupAfterTest()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:768:6: error: redefinition of 'void setup()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:1058:6: note: 'void setup()' previously defined here
+2SFF_FMDAC_ESP32_AutoTest.ino:817:6: error: redefinition of 'void loop()'
+3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.ino:1104:6: note: 'void loop()' previously defined here
+
+nclude/machine/ieeefp.h
 ........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
 ........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
 ........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
