@@ -1,168 +1,69 @@
-正在分析草图依赖项 ...
-正在分析 3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.cpp
-命令行:
-/files/sdkEsp32/tools/esp-x32/2507/bin/xtensa-esp32-elf-g++
--isysroot
-/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf
--c
-@/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/flags/cpp_flags
--w
--Werror=return-type
--w
--x
-c++
--E
--CC
--DF_CPU=240000000L
--DARDUINO=10607
--DIDE="ArduinoDroid"
--DARDUINO_ESP32_DEV
--DARDUINO_ARCH_ESP32
--DARDUINO_BOARD="ESP32_DEV"
--DARDUINO_VARIANT="esp32"
--DARDUINO_PARTITION_default
--DARDUINO_FQBN="esp32:esp32:EraseFlash=none,PartitionScheme=default,JTAGAdapter=default,FlashFreq=80,LoopCore=1,CPUFreq=240,PSRAM=disabled,EventsCore=1,DebugLevel=none,FlashMode=dio,FlashSize=4M,UploadSpeed=921600"
--DESP32=ESP32
--DCORE_DEBUG_LEVEL=0
--DARDUINO_RUNNING_CORE=1
--DARDUINO_EVENT_RUNNING_CORE=1
-@/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/flags/defines
--iprefix
-/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/
--H
--I/files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32
--I/files/sdkEsp32/hardware/esp32/3.3.5/variants/esp32
-@/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/flags/includes
--I/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa
--I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/esp32
--I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32
--I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/lib/esp32
--I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0
--I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc
--I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib
--I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/lib
--I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/usr/lib
--I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include
--I/files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include-fixed
--I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0
--I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32
--I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf
--I/files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include
--I/files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/dio_qspi/include
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ArduinoOTA/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/AsyncUDP/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/BLE/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/BluetoothSerial/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/DNSServer/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/EEPROM/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP32/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_HostedOTA/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_I2S/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_NOW/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESP_SR/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/ESPmDNS/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Ethernet/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/FFat/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/FS/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/HTTPClient/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/HTTPUpdate/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/HTTPUpdateServer/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Hash/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Insights/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/LittleFS/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Matter/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/NetBIOS/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Network/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/NetworkClientSecure/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/OpenThread/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/PPP/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Preferences/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/RainMaker/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SD_MMC/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPI/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SPIFFS/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/SimpleBLE/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/TFLiteMicro/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Ticker/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/USB/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Update/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/WebServer/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/WiFi/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/WiFiProv/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Wire/src
--I/files/sdkEsp32/hardware/esp32/3.3.5/libraries/Zigbee/src
--I/ArduinoJson/src
--I/TFT_eSPI
--I/Async_TCP/src
--I/ESP_Async_WebServer/src
--I/ESPWebDAV
--I/lvgl/src
--I/TFT_Touch
--I/files/libraries/Ethernet/src
--I/files/libraries/Firmata
--I/files/libraries/Keyboard/src
--I/files/libraries/LiquidCrystal/src
--I/files/libraries/Mouse/src
--I/files/libraries/SD/src
--I/files/libraries/Servo/src
--I/files/libraries/Stepper/src
--I/files/libraries/TFT/src
--I/files/build
--I/files/sketch
-/files/build/3SFF_FMDAC_ESP32_AutoTest_Buffered_DMA_Rev1.cpp
-输出:
-. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/Arduino.h
-.. /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-.. /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdint.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdint.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_default_types.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_newlib_version.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_intsup.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_stdint.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_default_types.h
-.. /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
-.. /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/stdio.h
-... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/dio_qspi/include/sdkconfig.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdio.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_newlib_version.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/config.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/ieeefp.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_default_types.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/features.h
-..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/reent.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/reent.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
-....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_types.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/_default_types.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/sys/lock.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/lock.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/assert.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cstdlib
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/os_defines.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/cpu_defines.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/pstl/pstl_config.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/stdlib.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/ieeefp.h
+我先看新程序的关键改动，以及新的 tx/rx 文件。
+
+新程序改为五任务架构了。我注意到一个关键点：这次是静音文件（silence），TX 是 5,914,752 字节，RX 是 13,462,016 字节。让我用 Python 精确分析这两个文件。
+
+关键发现。TX/RX 全是零（符合静音文件预期），但大小都不对。让我深入分析大小偏差的根因。
+
+有几个关键异常点浮现。TX 只有预期大小的 83.8%（相当于只测了 8.38 秒而非 10 秒），且 TX 末尾不是 512 字节对齐（多出 128 字节 = 32 帧残块）。让我进一步核实。
+
+根因清晰了。我找到了几个关键异常。让我做最后一个验证——确认 TX 少掉的 71328 输入帧（约 1.62 秒）到底去哪了。
+
+分析完成，结论明确。下面是完整分析报告。
+
+测试结果分析报告（silence 10s 文件）
+
+一、数据本质正确，但时长的账对不上
+
+文件内容是 PCM s16le 立体声，176.4kHz（4× oversampling），且静音文件输出全为 0，完全正确——TX 和 RX 的 min=max=0，unique=1，没有任何不该有的噪声或毛刺。这一层是对的。
+
+但帧数（时长）严重不对：
+
+项目	帧数	换算秒数(176.4k)
+预期 TX（10s × 176.4k）	1,764,000	10.00 s
+实际 TX	1,478,688	8.38 s
+实际 RX	3,365,504	19.08 s
+
+二、三个独立的问题
+
+问题 1：TX 少了 1.62 秒（丢数据）
+
+• WAV data chunk 明确是 441,000 输入帧 = 10 秒。
+• 但程序只产出了 369,672 输入帧（= 1478688÷4），少了 71,328 输入帧 ≈ 1.62 秒。
+• 这是真实的数据丢失，不是静音文件的正常表现。静音也该满 10 秒、满 176.4 万帧。
+
+问题 2：TX 末尾有 128 字节残块（32 帧），不是 512 字节对齐
+
+• TX % 512 = 128，意味着最后一块 flushTxBlock() 只 flush 了 32 帧（txFramesUsed 没凑满 128 帧）。
+• 配合问题 1 看：很可能在测试中段就提前中断/停止了 TX，导致既丢了 1.62 秒，又留了个不满块的尾巴。
+
+问题 3：RX 是 TX 的 2.28 倍，多出 10.7 秒的"静止读取"
+
+• RX 完全 512 字节块对齐（RX % 512 = 0），说明 RX 任务一直在满块读。
+• RX 19.08 秒 ≈ TX 8.38 秒 + 10.7 秒。这 10.7 秒的 RX 全是零，来自采集任务在 TX 启动前/停止后仍在空转读 I2S（读回的静音零被写盘）。
+• 这本质还是老问题：RX 采集与 TX 播放没有严格对齐/门控，RX 任务跑的时间比 TX 长得多。
+
+三、根因定位（指向代码）
+
+对照新程序 3SFF_...Rev1.ino，这三个问题都能定位到具体机制：
+
+1. TX 丢数据（1.62s） → 最可疑是 playbackTask 里 DSP/I2S 写这条链：writeI2SAll 遇 n==0 连续 10 次就 return false 置 playbackFailed，然后进"drain"分支丢掉剩余 WAV 队列提前退出。也就是说不是 WAV 读少了，而是 TX 中途判定失败、主动放弃了剩余数据。
+
+2. TX 尾残块（128B） → playbackTask 末尾 flushTxBlock() 把不满 128 帧的余量也写盘，属正常 flush，但暴露了"提前收尾"的事实。
+
+3. RX 膨胀（2.28×） → rxCaptureTask 仍是无条件 readBytes 满 512 就 enqueueDump，且captureRunning 的关闭时机晚于 TX（在 finishCurrentTest 里先等 playback 退出、再等 rx 退出，期间 RX 继续读零）。没有"TX 停了 RX 立刻停"的紧耦合。
+
+四、你需要的关键判断
+
+这次静音测试暴露的不是数据内容错误，而是"时长/对齐/生命周期"三个工程问题。 因为静音全零，掩盖了数据正确性；但帧数账目已经证明：TX 丢失约 16% 数据、RX 多采集约 10.7 秒空转。
+
+要确认 TX 丢数据是"真丢"还是"计数口径问题"，强烈建议改测一个非静音文件（如 44k_44100_02_dc_Lplus_Rminus_10s.wav，它有直流偏置、非零值），这样能直接看出：
+
+• TX 的 1.62 秒缺失段是发生在开头/结尾/中间；
+• RX 多出的 10.7 秒零填充是否真的只是空转。
+
+要不要我先帮你在代码里定位 playbackTask 为什么会提前 playbackFailed/drain？重点看 writeI2SAll 的 n==0 和 I2S.write 返回值，以及 DSP task 创建失败 是否真的发生（代码里有个 dsp_task_fail.log，如果生成过说明 task 都没建起来）。
+
+另外一个更快的验证方向：直接测 dc 文件，结果会比静音文件的信息量大得多。你倾向哪个？efp.h
 ........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
 ........... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
 ........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
