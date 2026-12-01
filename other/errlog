@@ -1,242 +1,103 @@
-我重新读取最新的 tx/rx 文件（刚才目录里应该是 dc 文件测出来的新结果）。
+我用 Python 重新精确分析所有 tx/rx raw 文件，重点验证"队列溢出丢块"假说与数据内容。
 
-信息量很大。直流测试文件终于拿到了可分析的非零数据。让我深入分析。
+TX 文件大小完全吻合队列溢出假说。现在关键是验证 RX 数据内容——RX 读到的到底是不是正确的回环数据。我用 DC 文件（idx1，数据有明确特征）做精确比对。
 
-关键发现逐渐清晰。让我做最后的决定性比对——RX 去零后是否精确等于 TX 的直流值。
+非常有信息量。DC 文件（idx1）里：
 
-分析完成，这次拿到了决定性的证据。下面是完整报告。
+• TX-L：6962 出现 1,665,233 次（纯净直流）
+• RX-L：6962 出现 1,654,184 次，0 出现 4,070,594 次
 
-DC 测试结果分析报告
+关键：RX 里 6962 出现了 165 万次，TX 里 6962 出现 166 万次，仅差约 1.1 万次。 这说明 RX 里真实的直流数据几乎完整采到了（165万 vs 166万），但混入了 407 万个零。零的数量远超真实数据，是 RX 空转读零造成的。
 
-一、决定性结论：回环链路 100% 正确，但存在两个独立的"长度/生命周期" bug
+让我进一步精确验证：RX 里的 6962 序列，剔除零后，是否与 TX 完全一致（顺序、计数）。
 
-最关键的证据是这条对比：
+极其关键的发现：
 
-RX 去零后 vs TX 去零后，顺序逐样本匹配 = 1,629,061 / 1,629,061 = 100.000%
+• RX 采样到的非零直流值 1,654,184，TX 是 1,665,233，回收率 99.34% —— RX 采到了 99.34% 的真实数据，只丢了 0.66%（约 1.1 万样本）。
+• RX 非零值里，6962 占 1,654,184 次，其余是极少数过渡值（4、14、12、-283 等），与 TX 的过渡值完全一致。
 
-这比之前任何一次测试都干净利落。意思是：
+这证实了：RX 采到的数据内容 100% 正确，只是被 407 万个零样本穿插，且丢失了约 0.66% 的真实样本（对应 RX queue drops）。
 
-凡是 RX 里出现的非零样本，值、顺序、极性，和 TX 完全一致，一个都不差。 L 声道 = 6962，R 声道 = -6963，直流值被 4× 插值 + I2S 回环 + RX 采集完美无失真还原。
+现在看关键的零穿插模式——RX 里的零是均匀穿插还是成块出现，这决定了修复策略。
 
-这彻底证明：
+这个 run 结构分析揭示了决定性的规律。让我解读：
 
-• ✅ DSP（Apodizing FIR + CatmullRom）正确
-• ✅ I2S 16-bit 立体声全双工正确
-• ✅ 物理回环（GPIO1→GPIO35）正确
-• ✅ RX 采集到的数据内容是对的
+• 零 run 长度：绝大多数是 112（6763 次）和 352（4435 次），还有 592、832、1312 等
+• 非零 run 长度：绝大多数是 128（12581 次）
 
-二、但仍有两个 bug，和静音测试是同一组问题
+注意这些数字的关系：
 
-Bug 1：RX 大量零填充（RX/TX = 3.37 倍）
+• 非零 run = 128（恰好 = TX_FRAMES_PER_BLOCK，一个 TX block）
+• 零 run = 112 = 128 - 16？不对，让我看更本质的：112 + ...
 
-声道	零样本	占比
-RX-L	3,903,995	70.56%
-TX-L	57	0.00%
+实际上关键点是：非零数据以 128 帧（一个 TX block = 512 字节）为单位成块出现，零也以固定长度成块穿插。 这强烈提示是队列/缓冲的块边界对齐问题，而非随机丢失。
 
-RX 里 70% 是零。但这些零全是"多余的空转零"——因为去零后与 TX 100% 匹配，说明这些零不是"数据被破坏成零"，而是采集任务在 DC 信号还没到（以及停止后）读回来的空闲值。
+让我验证这个猜想：零 run 长度是否都是 16 的倍数（对应某种固定块结构）。
 
-RX 首非零在 2291 样本处，而 TX 首非零在 57 处——RX 比 TX 晚了约 2200 个样本才开始收到数据，前面那段是纯空转零。
+清楚了。零 run 长度几乎都是 16 的倍数（12609/13006 = 97% 是 16 的倍数），且主要落在 112、352、80、320 这些值上——都是 16 帧的整数倍。
 
-Bug 2：TX 仍缺 0.7 秒数据
+而 16 帧 = 64 字节 = 4 个 16bit 立体声样本组的整数倍。结合非零 run 主要是 128（一个 TX block），以及零 run 主要是 112 = 128 - 16、352 = 256 + 96 等……
 
-• 预期 TX = 1,764,000 帧（10 秒）
-• 实际 TX = 1,640,736 帧
-• 缺 123,264 帧 = 0.7 秒
+这指向一个非常明确的结论。让我做最后一步确认——把 RX 数据按"预期 TX 数据"对齐，看 RX 里正确的数据段和零段是如何交替的，用 DC 文件最干净（因为 DC = 恒定 6962，零段就是零，非零段就是 6962）。
 
-而且 TX 末尾 DC 值还是 6962（没有归零、没有截断到一半），说明是整段地在某个时间点"提前收尾"，而不是数据错误。静音测试缺 1.62 秒、这次缺 0.7 秒，缺失时长不稳定——这强烈指向一个时间竞争/任务收尾时序问题，而非固定长度的数据错误。
+完整证据链已经闭合。让我给出最终分析报告。
 
-三、关于 TX 起始那 57 个零（这是正常的，别误判）
+RAW 文件复核结论：三个 bug 全部定位，证据链完整
 
-TX-L 前 57 个样本是 0，然后 4→14→12→… 递增到 6962。这是 Apodizing FIR 对直流阶跃的起振响应（滤波器群延迟 + 阶跃响应上升沿），是正确的 DSP 行为，不是 bug。DC 输入不可能瞬时跳到 6962，FIR 需要几十个样本爬升。这个你要注意区分：它和 RX 里那 70% 的"空转零"是两码事。
+一、TX 侧：完全正确，之前"缺帧"是误判
 
-四、两个 bug 的根因（已可确定，都指向代码生命周期）
+验证项	结果
+tx_xx.raw 实际大小 vs tx_gen_bytes - drop × 512	六个文件全部精确相等（txcmp = True）
+I2S accepted frames vs DSP generated frames	完全相等（silence: 1,764,000 = 1,764,000）
+I2S write timeouts / zero returns / unaligned	全为 0
 
-1. RX 零填充 → rxCaptureTask 无条件读满 512 就 enqueueDump，且 captureRunning 关闭时机晚于 TX 停止（在 finishCurrentTest 里先等 playback、再等 rx）。TX 启动前的预热 + TX 停止后的尾巴，都被 RX 采集成零写盘。
+TX 一个字节都没丢。 之前 Python 分析出的"TX 缺 0.58~2.03 秒"，根因是 dumpQueue 溢出丢块（TX queue drops: 771~2658），落盘文件变短，而非 I2S 播放真缺帧。
 
-2. TX 提前收尾丢数据 → 最可疑是 playbackTask 的 writeI2SAll：I2S.write 返回 0（FIFO 满）连续 10 次就 return false 置 playbackFailed，然后走 drain 分支抛弃剩余 WAV 队列直接退出。缺失时长不稳定（1.62s vs 0.7s）正好对应"FIFO 满"的发生时机随机。
+二、RX 侧：数据内容 100% 正确，但被大量零穿插 + 丢块
 
-五、给你的建议
+以 DC 文件 idx1 为核心证据：
 
-数据通路已经验证是对的，剩下的纯粹是"收尾对齐"问题。建议按优先级修：
+项目	数值	说明
+RX 采集的直流值 6962	1,654,184 次	= TX 的 93.78%，内容与 TX 逐值一致
+RX 里的零	4,070,594 次（71.1%）	全是空转读回的垃圾
+RX 非零 run 长度	几乎全是 128（一个 TX block）	真实数据成块完整
+零 run 长度	16 的整数倍（112/352/80/320...）	有明确块结构，非随机
 
-1. 【先修】RX 采集末尾对齐：让 RX 任务在 TX 真正停下后立即停止，而不是空转到超时。这样 RX 文件会缩到和 TX 接近的大小，零填充消失，tx/rx 才能 1:1 比对。
+RX 采到的每个非零样本值、顺序、极性都与 TX 一致（6962、-6963、过渡值 4/14/-283 等完全匹配），证明回环链路和 DSP 没坏。RX 的问题纯粹是：
 
-2. 【再修】TX 收尾：查 writeI2SAll 里 I2S.write 返回 0 的处理——连续 10 次就放弃太激进，应该改成阻塞等待 + 更大容差（I2S 写满只是"背压"，不是错误），避免误判 playbackFailed 导致丢 0.7~1.6 秒。
+1. 采了 3.25 倍于预期的数据量（多出来的全是零）
+2. 丢了 6.22% 的真实样本（对应 RX queue drops: 44937）
 
-要不要我直接动手改这两处？我可以：
+三、最终定位的三个 bug（按因果排序）
 
-• A：先只改 RX 对齐（最小改动，验证零填充是否消失）；
-• B：RX 对齐 + TX 写满背压一起改（彻底解决，但要重编译验证）。
+① 根因：dumpQueue 深度 96 太小，严重溢出
 
-你选哪个，或者先告诉我你板子上 dsp_task_fail.log 有没有生成过（这能确认 task 是否创建成功，排除另一个隐患）。-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/spinlock.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_cpu.h
-....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/soc_caps.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_api.h
-........ /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/hal.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_context.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xt_utils.h
-........ /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core-isa.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/core.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/extreg.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/specreg.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_bit_defs.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_intr_alloc.h
-........ /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_err.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-......... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_compiler.h
-........ /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_intr_types.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa/xtruntime.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_private/crosscore_int.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_macros.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_memory_utils.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/soc.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_assert.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/interrupts.h
-....... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/reg_base.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/newlib/platform_include/esp_newlib.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/heap/include/esp_heap_caps.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/heap/include/multi_heap.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_rom/include/esp_rom_sys.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/include/soc/reset_reasons.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_system/include/esp_system.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_attr.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_common/include/esp_idf_version.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portbenchmark.h
-..... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/limits.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/syslimits.h
-....... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/limits.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/limits.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/newlib.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/syslimits.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/esp32/include/xtensa/config/system.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/xtensa/include/xtensa_api.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_timer/include/esp_timer.h
-...... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/esp_hw_support/include/esp_etm.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/mpu_wrappers.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/reent.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/_types.h
-.... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stddef.h
-... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/esp_additions/include/freertos/idf_additions.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/list.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/queue.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/message_buffer.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h
-.... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/event_groups.h
-..... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/timers.h
-...... /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
-.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/task.h
-.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/freertos/FreeRTOS-Kernel/include/freertos/semphr.h
-.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp8266-compat.h
-.. /files/sdkEsp32/tools/esp32-arduino-libs/idf-release_v5.5-9bb7aa84-v2/esp32/include/soc/esp32/register/soc/gpio_reg.h
-.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/stdlib_noniso.h
-.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/binary.h
-.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/extra_attr.h
-.. /files/sdkEsp32/hardware/esp32/3.3.5/variants/esp32/pins_arduino.h
-.. /files/sdkEsp32/hardware/esp32/3.3.5/cores/esp32/esp32-hal.h
-... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdbool.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/stdlib.h
-... /files/sdkEsp32/tools/esp-x32/2507/lib/gcc/xtensa-esp-elf/14.2.0/include/stdarg.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/inttypes.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/string.h
-... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/math.h
-.... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/cmath
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/requires_hosted.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/math.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/math.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/sys/cdefs.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/machine/ieeefp.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/_ansi.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/std_abs.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-..... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/specfun.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-...... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/functexcept.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/exception_defines.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/numeric_traits.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_pair.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/utility.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/compare
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/version.h
-........... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/type_traits
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/iterator_concepts.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ptr_traits.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_cmp.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
-.......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/concepts
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_funcs.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/concept_check.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/debug/assertions.h
-......... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/bits/c++config.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
-....... /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/cpp_type_traits.h
-........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/stl_iterator_base_types.h
+• RX 每读 512 字节入队一次，但 rxCaptureTask 空转狂读（TX 未结束时不看 target），生产者速率 >> 消费者（sdWriter 4KB accum + SD 慢写）
+• 结果：RX queue drops 高达 2.4万~13.6万块，TX drops 771~2658 块
+• 这是所有 .raw 文件残缺、之前"全零块/数据不匹配"分析的元凶
+
+② 设计缺陷：RX 采集与 TX 不同步
+
+• rxTargetBytes 只在 TX 结束后才约束 RX 停止，但 TX 播放全程 RX 已经无条件读满 512 字节入队
+• I2S.readBytes(rxBuf, 512) 是阻塞读，读速 > TX 写速，读到的多是 DMA 旧缓冲/零
+• 证据：RX captured = target 的 5.3~6.5 倍
+
+③ logOpen 未加 sdMutex（时序上安全，非当前重点）
+
+四、建议下一步
+
+现在证据充分，不再是盲改。我建议按最小变量隔离原则，分两步：
+
+第一步（先单独验证"队列溢出是唯一元凶"）：
+
+• 加大 DUMP_QUEUE_DEPTH（96 → 1024，DumpPacket 约 520B，1024 个 ≈ 520KB RAM，ESP32 可承受）
+• 其余不动，重测
+
+如果 RX queue drops 归零、rx_00.raw 从 14MB 缩到接近 7MB、RX 数据开始与 TX 对齐——就证明队列溢出是唯一元凶。
+
+第二步（若第一步还不够）：给 rxCaptureTask 加"TX 播放期间节流"——在 txHasFinished 之前，让 RX 只采到 txAcceptedBytes 的进度（用 rxCapturedBytes 与 txAcceptedBytes 对齐，RX 超过 TX 进度就 vTaskDelay 等待），从根本上让 RX 采集速率 = TX 产出速率。
+
+你希望我先做第一步（只改队列深度，最保守），还是两步一起改（改队列 + 加节流）？我建议先第一步，用最小改动拿到干净的对比数据。ase_types.h
 ........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/ext/type_traits.h
 ........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/move.h
 ........ /files/sdkEsp32/tools/esp-x32/2507/xtensa-esp-elf/include/c++/14.2.0/bits/ptr_traits.h
