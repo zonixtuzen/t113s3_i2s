@@ -2,6 +2,7 @@
  * SFF-FMDAC ESP32 - Mono Test Build (L=IO03, WR=IO27, TX=IO01)
  *   + 16-byte aligned DmaDescSlot + TFT_eSPI Status + 30s Auto-Stop
  *   + SD Full Log + DMA Descriptor/Register Snapshots + Serial Dump on Finish
+ *   + DMA burst enable (outdscr_burst_en / out_data_burst_en) + descriptor validation
  *
  * GPIO:
  *   Left PFM  : IO03 (I2S0O_DATA_OUT23, bit7)
@@ -636,6 +637,24 @@ static bool allocateDmaRing() {
     d.buf = dmaBuffers + i * DMA_BUFFER_BYTES;
     d.qe.stqe_next = &dmaDescSlots[(i + 1) % DMA_BUFFER_COUNT].desc;
   }
+
+  // 描述符完整性检查
+  for (uint32_t i = 0; i < DMA_BUFFER_COUNT; ++i) {
+    lldesc_t &d = dmaDescSlots[i].desc;
+
+    if (((uintptr_t)&d & 0x0F) != 0 ||
+        ((uintptr_t)d.buf & 0x0F) != 0 ||
+        d.size != DMA_BUFFER_BYTES ||
+        d.length != DMA_BUFFER_BYTES ||
+        d.owner != 1 ||
+        d.qe.stqe_next !=
+            &dmaDescSlots[(i + 1) % DMA_BUFFER_COUNT].desc) {
+      Serial.printf("DMA descriptor validation failed: %lu\n",
+                    (unsigned long)i);
+      return false;
+    }
+  }
+
   return true;
 }
 
@@ -649,7 +668,7 @@ static void attachLcdPinsMonoLeft() {
 
 static bool initI2S0LcdDma() {
   if (!allocateDmaRing()) {
-    setError("DMA alloc failed");
+    setError("DMA alloc/validate failed");
     return false;
   }
 
@@ -715,6 +734,16 @@ static bool initI2S0LcdDma() {
 
   I2S0.conf1.tx_stop_en = 1;
 
+  // DMA burst mode:
+  // - Descriptor slots are 16-byte aligned and 16 bytes apart.
+  // - DMA data buffers are 16-byte aligned.
+  // - Each buffer length is 3968 bytes (multiple of 16).
+  I2S0.lc_conf.outdscr_burst_en = 1;
+  I2S0.lc_conf.out_data_burst_en = 1;
+
+  // Keep hardware owner checking disabled for this test.
+  I2S0.lc_conf.check_owner = 0;
+
   I2S0.int_ena.val = 0;
   I2S0.int_clr.val = 0xFFFFFFFF;
   I2S0.int_ena.out_eof = 1;
@@ -726,6 +755,19 @@ static bool initI2S0LcdDma() {
     setError("I2S0 ISR alloc failed");
     return false;
   }
+
+  // 启动前寄存器记录
+  appendLog("DMA PRESTART:");
+  appendLog("desc_base=0x%08lX",
+            (unsigned long)(uintptr_t)&dmaDescSlots[0].desc);
+  appendLog("buf_base=0x%08lX",
+            (unsigned long)(uintptr_t)dmaBuffers);
+  appendLog("lc_conf=0x%08lX",
+            (unsigned long)I2S0.lc_conf.val);
+  appendLog("fifo_conf=0x%08lX",
+            (unsigned long)I2S0.fifo_conf.val);
+  appendLog("out_link_before=0x%08lX",
+            (unsigned long)I2S0.out_link.val);
 
   I2S0.out_link.addr = ((uint32_t)&dmaDescSlots[0].desc) >> 4;
   I2S0.out_link.stop = 0;
